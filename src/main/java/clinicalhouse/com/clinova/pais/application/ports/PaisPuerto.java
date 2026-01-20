@@ -11,5 +11,5 @@ public interface PaisPuerto {
     Pais obtenerPaisPorId(Long id);
     List<Pais> obtenerPaises();
     Pais actualizarPaisPorId(Long id, PaisDTO paisDTO);
-    String eliminarPaisPorId(Long id);
+    Void eliminarPaisPorId(Long id);
 }

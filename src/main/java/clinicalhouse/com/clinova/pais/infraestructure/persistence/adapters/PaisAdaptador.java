@@ -54,9 +54,9 @@ public class PaisAdaptador implements PaisPuerto {
     }
 
     @Override
-    public String eliminarPaisPorId(Long id) {
+    public Void eliminarPaisPorId(Long id) {
         PaisEntidad paisEntidad = paisRepository.findById(id).orElseThrow(PaisNotFoundException::new);
         paisRepository.delete(paisEntidad);
-        return "País eliminado correctamente";
+        return null;
     }
 }
