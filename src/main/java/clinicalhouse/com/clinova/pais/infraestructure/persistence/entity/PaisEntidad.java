@@ -1,35 +1,45 @@
 package clinicalhouse.com.clinova.pais.infraestructure.persistence.entity;
 
+import clinicalhouse.com.clinova.pais.application.dtos.PaisDTO;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import java.time.LocalDateTime;
 
-import java.util.Date;
 
 @Entity
 @Getter
+@Setter
 @Table(name = "pais")
 public class PaisEntidad {
-
     public PaisEntidad(){}
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Setter
+    @Column(unique = true)
     private String sigla;
-    @Setter
+    @Column(unique = true)
     private String nombre;
-    @Setter
-    private Date fechaCreacion;
-    @Setter
-    private Date fechaModificacion;
-    @Setter
+    private LocalDateTime fechaCreacion;
+    private LocalDateTime fechaModificacion;
     private String creadoPor;
-    @Setter
     private String modificadoPor;
 
-    public PaisEntidad(String sigla, String nombre){
+    public PaisEntidad(String sigla, String nombre, LocalDateTime fechaCreacion, LocalDateTime fechaModificacion, String creadoPor, String modificadoPor) {
         this.sigla = sigla;
         this.nombre = nombre;
+        this.fechaCreacion = fechaCreacion;
+        this.fechaModificacion = fechaModificacion;
+        this.creadoPor = creadoPor;
+        this.modificadoPor = modificadoPor;
+
     }
+    public PaisEntidad(PaisDTO paisDTO, LocalDateTime fechaCreacion){
+        this.sigla = paisDTO.sigla();
+        this.nombre = paisDTO.nombre();
+        this.fechaCreacion = fechaCreacion;
+
+    }
+
+
 }
