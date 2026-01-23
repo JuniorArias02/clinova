@@ -1,6 +1,7 @@
 package clinicalhouse.com.clinova.pais.infraestructure.persistence.entity;
 
 import clinicalhouse.com.clinova.pais.application.dtos.PaisDTO;
+import clinicalhouse.com.clinova.pais.domain.model.Pais;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -39,6 +40,14 @@ public class PaisEntidad {
         this.nombre = paisDTO.nombre();
         this.fechaCreacion = fechaCreacion;
 
+    }
+    public PaisEntidad(Pais pais){
+        this.sigla = pais.getSigla();
+        this.nombre = pais.getNombre();
+        this.fechaCreacion = pais.getFechaCreacion();
+        this.fechaModificacion = pais.getFechaModificacion();
+        this.creadoPor = pais.getCreadoPor();
+        this.modificadoPor = pais.getModificadoPor();
     }
 
 

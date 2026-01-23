@@ -1,4 +1,4 @@
-package clinicalhouse.com.clinova.tipodocumento.domain.ports;
+package clinicalhouse.com.clinova.tipodocumento.application.ports;
 
 import clinicalhouse.com.clinova.tipodocumento.application.dtos.TipoDocumentoDTO;
 import clinicalhouse.com.clinova.tipodocumento.domain.model.TipoDocumento;
@@ -11,6 +11,6 @@ public interface TipoDocumentoPuerto {
     List<TipoDocumento> obtenerTipoDocumentoPorPais(Long paisId);
     List<TipoDocumento> obtenerTiposDocumento();
     TipoDocumento actualizarTipoDocumentoPorId(Long id, TipoDocumentoDTO tipoDocumentoDTO);
-    void eliminarTipoDocumentoPorId(Long id);
+    Void eliminarTipoDocumentoPorId(Long id);
 
 }

@@ -21,20 +21,21 @@ public class TipoDocumentoEntidad {
 
     @Setter
     @ManyToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private PaisEntidad PaisId;
+    private PaisEntidad pais;
     @Setter
     private String nombre;
     @Setter
     private LocalDateTime fechaCreacion;
+    @Setter
     private LocalDateTime fechaModificacion;
     @Setter
     private String creadoPor;
     @Setter
     private String modificadoPor;
 
-    public TipoDocumentoEntidad(Long id, PaisEntidad paisId,String sigla, String nombre, LocalDateTime fechaCreacion, LocalDateTime fechaModificacion, String creadoPor, String modificadoPor) {
+    public TipoDocumentoEntidad(Long id, PaisEntidad pais,String sigla, String nombre, LocalDateTime fechaCreacion, LocalDateTime fechaModificacion, String creadoPor, String modificadoPor) {
         this.id = id;
-        this.PaisId = paisId;
+        this.pais = pais;
         this.sigla = sigla;
         this.nombre = nombre;
         this.fechaCreacion = fechaCreacion;
