@@ -20,7 +20,7 @@ public class TipoDocumentoEntidad {
     private String sigla;
 
     @Setter
-    @ManyToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY)
     private PaisEntidad pais;
     @Setter
     private String nombre;

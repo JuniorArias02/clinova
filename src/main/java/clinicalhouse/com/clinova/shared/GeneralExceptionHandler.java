@@ -1,5 +1,8 @@
 package clinicalhouse.com.clinova.shared;
 
+import clinicalhouse.com.clinova.ciudad.domain.exceptions.CiudadNombreAlreadyExistsException;
+import clinicalhouse.com.clinova.ciudad.domain.exceptions.CiudadNombreNullException;
+import clinicalhouse.com.clinova.ciudad.domain.exceptions.CiudadNotFoundException;
 import clinicalhouse.com.clinova.departamento.domain.exceptions.DepartamentoNombreAlreadyExistsException;
 import clinicalhouse.com.clinova.departamento.domain.exceptions.DepartamentoNombreNullException;
 import clinicalhouse.com.clinova.departamento.domain.exceptions.DepartamentoNotFoundException;
@@ -10,7 +13,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-
 import java.sql.SQLIntegrityConstraintViolationException;
 
 
@@ -83,10 +85,27 @@ public class GeneralExceptionHandler {
         return new ResponseEntity<>(body, HttpStatus.CONFLICT);
     }
 
+    @ExceptionHandler(CiudadNotFoundException.class)
+    public ResponseEntity<StructureResponses<Void>> handleCiudadNotFoundException() {
+        StructureResponses<Void> body = new StructureResponses<>("Ciudad no encontrada", null, HttpStatus.NOT_FOUND);
+        return new ResponseEntity<>(body, HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(CiudadNombreNullException.class)
+    public ResponseEntity<StructureResponses<Void>> handleCiudadNombreNullException() {
+        StructureResponses<Void> body = new StructureResponses<>("El nombre de la ciudad no puede ir nulo", null, HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(CiudadNombreAlreadyExistsException.class)
+    public ResponseEntity<StructureResponses<Void>> handleCiudadNombreAlreadyExists() {
+        StructureResponses<Void> body = new StructureResponses<>("La ciudad ya se encuentra registrada", null, HttpStatus.CONFLICT);
+        return new ResponseEntity<>(body, HttpStatus.CONFLICT);
+    }
+
     @ExceptionHandler(SQLIntegrityConstraintViolationException.class)
     public ResponseEntity<StructureResponses<Void>> handleSQLIntegrityConstraintViolationException() {
         StructureResponses<Void> body = new StructureResponses<>("No se puede eliminar porque uno o varios valores estan asociados a este valor", null, HttpStatus.CONFLICT);
         return new ResponseEntity<>(body, HttpStatus.CONFLICT);
-
     }
 }

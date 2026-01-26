@@ -18,7 +18,7 @@ public class DepartamentoEntidad {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @Setter
-    @ManyToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY)
     private PaisEntidad pais;
     @Setter
     @Column(unique = true, nullable = false)
