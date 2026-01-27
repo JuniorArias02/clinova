@@ -2,7 +2,7 @@ package clinicalhouse.com.clinova.ciudad.domain.model;
 
 import clinicalhouse.com.clinova.ciudad.infraestructure.persistence.entity.CiudadEntidad;
 import clinicalhouse.com.clinova.departamento.domain.model.Departamento;
-import clinicalhouse.com.clinova.departamento.infraestructure.mappers.DepartamentoMapper;
+import clinicalhouse.com.clinova.departamento.domain.mappers.DepartamentoMapper;
 import java.time.LocalDateTime;
 
 public class Ciudad {
@@ -100,9 +100,7 @@ public class Ciudad {
     public Ciudad(CiudadEntidad ciudadEntidad) {
         this.id = ciudadEntidad.getId();
         this.nombre = ciudadEntidad.getNombre();
-        if (ciudadEntidad.getDepartamento() != null) {
-            this.departamento = DepartamentoMapper.toDepartamento(ciudadEntidad.getDepartamento());
-        }
+        this.departamento = DepartamentoMapper.toDepartamento(ciudadEntidad.getDepartamento());
         this.fechaCreacion = ciudadEntidad.getFechaCreacion();
         this.fechaModificacion = ciudadEntidad.getFechaModificacion();
         this.creadoPor = ciudadEntidad.getCreadoPor();

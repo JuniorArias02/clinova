@@ -8,6 +8,7 @@ import clinicalhouse.com.clinova.departamento.domain.exceptions.DepartamentoNomb
 import clinicalhouse.com.clinova.departamento.domain.exceptions.DepartamentoNotFoundException;
 import clinicalhouse.com.clinova.pais.domain.exceptions.PaisNotFoundException;
 import clinicalhouse.com.clinova.pais.domain.exceptions.PaisNullException;
+import clinicalhouse.com.clinova.persona.domain.exceptions.*;
 import clinicalhouse.com.clinova.tipodocumento.domain.exceptions.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -107,5 +108,83 @@ public class GeneralExceptionHandler {
     public ResponseEntity<StructureResponses<Void>> handleSQLIntegrityConstraintViolationException() {
         StructureResponses<Void> body = new StructureResponses<>("No se puede eliminar porque uno o varios valores estan asociados a este valor", null, HttpStatus.CONFLICT);
         return new ResponseEntity<>(body, HttpStatus.CONFLICT);
+    }
+
+    @ExceptionHandler(PersonaCiudadResidenciaNullException.class)
+    public ResponseEntity<StructureResponses<Void>> handlePersonaCiudadResidenciaNullException() {
+        StructureResponses<Void> body = new StructureResponses<>("La ciudad de residencia no puede ser nula", null, HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(PersonaDepartamentoResidenciaNullException.class)
+    public ResponseEntity<StructureResponses<Void>> handlePersonaDepartamentoResidenciaNullException() {
+        StructureResponses<Void> body = new StructureResponses<>("El departamento de residencia no puede ser nulo", null, HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(PersonaPaisNacimientoNullException.class)
+    public ResponseEntity<StructureResponses<Void>> handlePersonaPaisNacimientoNullException() {
+        StructureResponses<Void> body = new StructureResponses<>("El país de nacimiento no puede ser nulo", null, HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(PersonaPaisResidenciaNullException.class)
+    public ResponseEntity<StructureResponses<Void>> handlePersonaPaisResidenciaNullException() {
+        StructureResponses<Void> body = new StructureResponses<>("El país de residencia no puede ser nulo", null, HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(PersonaCiudadNacimientoNullException.class)
+    public ResponseEntity<StructureResponses<Void>> handlePersonaCiudadNacimientoNullException() {
+        StructureResponses<Void> body = new StructureResponses<>("La ciudad de nacimiento no puede ser nula", null, HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(PersonaDepartamentoNacimientoNullException.class)
+    public ResponseEntity<StructureResponses<Void>> handlePersonaDepartamentoNacimientoNullException() {
+        StructureResponses<Void> body = new StructureResponses<>("El departamento de nacimiento no puede ser nulo", null, HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(PersonaPrimerNombreNullException.class)
+    public ResponseEntity<StructureResponses<Void>> handlePersonaPrimerNombreNullException() {
+        StructureResponses<Void> body = new StructureResponses<>("El primer nombre no puede ser nulo o vacío", null, HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(PersonaPrimerApellidoNullException.class)
+    public ResponseEntity<StructureResponses<Void>> handlePersonaPrimerApellidoNullException() {
+        StructureResponses<Void> body = new StructureResponses<>("El primer apellido no puede ser nulo o vacío", null, HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(PersonaCorreoElectronicoNullException.class)
+    public ResponseEntity<StructureResponses<Void>> handlePersonaCorreoElectronicoNullException() {
+        StructureResponses<Void> body = new StructureResponses<>("El correo electrónico no puede ser nulo o vacío", null, HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(PersonaCorreoElectronicoAlreadyExistsException.class)
+    public ResponseEntity<StructureResponses<Void>> handlePersonaCorreoElectronicoAlreadyExistsException() {
+        StructureResponses<Void> body = new StructureResponses<>("El correo electrónico ya se encuentra registrado", null, HttpStatus.CONFLICT);
+        return new ResponseEntity<>(body, HttpStatus.CONFLICT);
+    }
+
+    @ExceptionHandler(PersonaAlreadyExistsException.class)
+    public ResponseEntity<StructureResponses<Void>> handlePersonaAlreadyExistsException() {
+        StructureResponses<Void> body = new StructureResponses<>("La persona con esta identificación ya existe", null, HttpStatus.CONFLICT);
+        return new ResponseEntity<>(body, HttpStatus.CONFLICT);
+    }
+
+    @ExceptionHandler(PersonaDireccionResidenciaNullException.class)
+    public ResponseEntity<StructureResponses<Void>> handlePersonaDireccionResidenciaNullException() {
+        StructureResponses<Void> body = new StructureResponses<>("La dirección de residencia no puede ser nula o vacía", null, HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(PersonaFechaNacimientoNullException.class)
+    public ResponseEntity<StructureResponses<Void>> handlePersonaFechaNacimientoNullException() {
+        StructureResponses<Void> body = new StructureResponses<>("La fecha de nacimiento no puede ser nula", null, HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
     }
 }

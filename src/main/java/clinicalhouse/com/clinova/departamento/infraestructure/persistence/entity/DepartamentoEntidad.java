@@ -1,5 +1,7 @@
 package clinicalhouse.com.clinova.departamento.infraestructure.persistence.entity;
 
+import clinicalhouse.com.clinova.departamento.domain.model.Departamento;
+import clinicalhouse.com.clinova.pais.infraestructure.mappers.PaisMapper;
 import clinicalhouse.com.clinova.pais.infraestructure.persistence.entity.PaisEntidad;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -40,5 +42,13 @@ public class DepartamentoEntidad {
         this.fechaModificacion = fechaModificacion;
         this.creadoPor = creadoPor;
         this.modificadoPor = modificadoPor;
+    }
+    public DepartamentoEntidad(Departamento departamento){
+        this.pais = PaisMapper.toPaisEntidad(departamento.getPais());
+        this.nombre = departamento.getNombre();
+        this.fechaCreacion = departamento.getFechaCreacion();
+        this.fechaModificacion = departamento.getFechaModificacion();
+        this.creadoPor = departamento.getCreadoPor();
+        this.modificadoPor = departamento.getModificadoPor();
     }
 }

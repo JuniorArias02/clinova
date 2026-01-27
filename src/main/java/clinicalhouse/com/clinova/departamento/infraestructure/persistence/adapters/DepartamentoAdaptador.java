@@ -6,7 +6,7 @@ import clinicalhouse.com.clinova.departamento.domain.exceptions.DepartamentoNomb
 import clinicalhouse.com.clinova.departamento.domain.exceptions.DepartamentoNombreNullException;
 import clinicalhouse.com.clinova.departamento.domain.exceptions.DepartamentoNotFoundException;
 import clinicalhouse.com.clinova.departamento.domain.model.Departamento;
-import clinicalhouse.com.clinova.departamento.infraestructure.mappers.DepartamentoMapper;
+import clinicalhouse.com.clinova.departamento.domain.mappers.DepartamentoMapper;
 import clinicalhouse.com.clinova.departamento.infraestructure.persistence.entity.DepartamentoEntidad;
 import clinicalhouse.com.clinova.departamento.infraestructure.persistence.repository.DepartamentoRepository;
 import clinicalhouse.com.clinova.pais.application.ports.PaisPuerto;

@@ -1,5 +1,7 @@
 package clinicalhouse.com.clinova.ciudad.infraestructure.persistence.entity;
 
+import clinicalhouse.com.clinova.ciudad.domain.model.Ciudad;
+import clinicalhouse.com.clinova.departamento.domain.mappers.DepartamentoMapper;
 import clinicalhouse.com.clinova.departamento.infraestructure.persistence.entity.DepartamentoEntidad;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -40,5 +42,15 @@ public class CiudadEntidad {
         this.fechaModificacion = fechaModificacion;
         this.creadoPor = creadoPor;
         this.modificadoPor = modificadoPor;
+    }
+
+    public CiudadEntidad(Ciudad ciudad){
+        this.departamento = DepartamentoMapper.toDepartamentoEntidad(ciudad.getDepartamento());
+        this.nombre = ciudad.getNombre();
+        this.fechaCreacion = ciudad.getFechaCreacion();
+        this.fechaModificacion = ciudad.getFechaModificacion();
+        this.creadoPor = ciudad.getCreadoPor();
+        this.modificadoPor = ciudad.getModificadoPor();
+
     }
 }

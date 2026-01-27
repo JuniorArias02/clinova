@@ -1,6 +1,8 @@
 package clinicalhouse.com.clinova.tipodocumento.infraestructure.persistence.entity;
 
+import clinicalhouse.com.clinova.pais.infraestructure.mappers.PaisMapper;
 import clinicalhouse.com.clinova.pais.infraestructure.persistence.entity.PaisEntidad;
+import clinicalhouse.com.clinova.tipodocumento.domain.model.TipoDocumento;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -42,5 +44,15 @@ public class TipoDocumentoEntidad {
         this.fechaModificacion = fechaModificacion;
         this.creadoPor = creadoPor;
         this.modificadoPor = modificadoPor;
+    }
+
+    public TipoDocumentoEntidad(TipoDocumento tipoDocumento) {
+        this.pais = PaisMapper.toPaisEntidad(tipoDocumento.getPais());
+        this.sigla = tipoDocumento.getSigla();
+        this.nombre = tipoDocumento.getNombre();
+        this.fechaCreacion = tipoDocumento.getFechaCreacion();
+        this.fechaModificacion = tipoDocumento.getFechaModificacion();
+        this.creadoPor = tipoDocumento.getCreadoPor();
+        this.modificadoPor = tipoDocumento.getModificadoPor();
     }
 }

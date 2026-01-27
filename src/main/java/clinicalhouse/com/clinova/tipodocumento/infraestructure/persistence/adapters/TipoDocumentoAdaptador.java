@@ -43,17 +43,17 @@ public class TipoDocumentoAdaptador implements TipoDocumentoPuerto {
 
     @Override
     public TipoDocumento obtenerTipoDocumentoPorId(Long id) {
-        return TipoDocumentoMapper.tipoDocumento(tipoDocumentoRepository.findById(id).orElseThrow(TipoDocumentoNotFoundException::new));
+        return TipoDocumentoMapper.toTipoDocumento(tipoDocumentoRepository.findById(id).orElseThrow(TipoDocumentoNotFoundException::new));
     }
 
     @Override
     public List<TipoDocumento> obtenerTipoDocumentoPorPais(Long paisId) {
-        return  tipoDocumentoRepository.findByPaisId(paisId).stream().map(TipoDocumentoMapper::tipoDocumento).toList();
+        return  tipoDocumentoRepository.findByPaisId(paisId).stream().map(TipoDocumentoMapper::toTipoDocumento).toList();
     }
 
     @Override
     public List<TipoDocumento> obtenerTiposDocumento() {
-        return  tipoDocumentoRepository.findAll().stream().map(TipoDocumentoMapper::tipoDocumento).toList();
+        return  tipoDocumentoRepository.findAll().stream().map(TipoDocumentoMapper::toTipoDocumento).toList();
     }
 
     @Override
@@ -73,7 +73,7 @@ public class TipoDocumentoAdaptador implements TipoDocumentoPuerto {
             tipoDocumentoEntidad.setFechaModificacion(LocalDateTime.now(ZoneId.of("America/Bogota")));
             tipoDocumentoEntidad.setModificadoPor("pues por mi");
             tipoDocumentoRepository.save(tipoDocumentoEntidad);
-            return TipoDocumentoMapper.tipoDocumento(tipoDocumentoEntidad);
+            return TipoDocumentoMapper.toTipoDocumento(tipoDocumentoEntidad);
         }).orElseThrow(TipoDocumentoNotFoundException::new);
     }
 

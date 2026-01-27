@@ -6,14 +6,12 @@ import clinicalhouse.com.clinova.ciudad.domain.exceptions.CiudadNombreAlreadyExi
 import clinicalhouse.com.clinova.ciudad.domain.exceptions.CiudadNombreNullException;
 import clinicalhouse.com.clinova.ciudad.domain.exceptions.CiudadNotFoundException;
 import clinicalhouse.com.clinova.ciudad.domain.model.Ciudad;
-import clinicalhouse.com.clinova.ciudad.infraestructure.mappers.CiudadMapper;
+import clinicalhouse.com.clinova.ciudad.domain.mappers.CiudadMapper;
 import clinicalhouse.com.clinova.ciudad.infraestructure.persistence.entity.CiudadEntidad;
 import clinicalhouse.com.clinova.ciudad.infraestructure.persistence.repository.CiudadRepository;
 import clinicalhouse.com.clinova.departamento.application.ports.DepartamentoPuerto;
 import clinicalhouse.com.clinova.departamento.domain.exceptions.DepartamentoNullException;
-import clinicalhouse.com.clinova.departamento.domain.model.Departamento;
 import clinicalhouse.com.clinova.departamento.infraestructure.persistence.entity.DepartamentoEntidad;
-import clinicalhouse.com.clinova.pais.infraestructure.persistence.entity.PaisEntidad;
 import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
